@@ -1,3 +1,4 @@
+from app.api.routes import requests
 from fastapi import APIRouter
 
 from app.api.routes import (
@@ -21,3 +22,5 @@ api_router.include_router(employees.router)
 api_router.include_router(customers.router)
 
 api_router.include_router(tasks.router)
+
+api_router.include_router(requests.router)

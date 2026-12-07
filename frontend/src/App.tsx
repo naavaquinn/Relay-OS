@@ -21,7 +21,7 @@ function ApplicationRoutes() {
           onClick={logout}
           style={{
             position: "fixed",
-            top: 16,
+            top: 52,
             right: 20,
             zIndex: 1000,
             padding: "9px 14px",

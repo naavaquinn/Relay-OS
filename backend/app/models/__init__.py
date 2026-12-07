@@ -13,3 +13,7 @@ __all__ = [
     "Customer",
     "Task",
 ]
+
+from .service_request import ServiceRequest
+
+__all__ = [*globals().get("__all__", []), "ServiceRequest"]
