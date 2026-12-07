@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.security import decode_access_token
-from app.models import User
+from app.models import Organization, User
 
 
 bearer_scheme = HTTPBearer(auto_error=False)
@@ -39,9 +39,12 @@ def get_current_user(
         raise unauthorized
 
     user = db.scalar(
-        select(User).where(
+        select(User)
+        .join(Organization, User.organization_id == Organization.id)
+        .where(
             User.id == user_id,
             User.is_active.is_(True),
+            Organization.is_active.is_(True),
         )
     )
 

@@ -7,6 +7,7 @@ from app.api.routes import (
     employees,
     health,
     users,
+    tasks,
 )
 
 
@@ -18,3 +19,5 @@ api_router.include_router(users.router)
 api_router.include_router(departments.router)
 api_router.include_router(employees.router)
 api_router.include_router(customers.router)
+
+api_router.include_router(tasks.router)
